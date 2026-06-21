@@ -36,6 +36,10 @@ android_app {
     ],
 
     required: ["preinstalled-packages-platform-dolby.xml"],
+
+    optimize: {
+        enabled: true,
+    },
 }
 
 prebuilt_etc {
