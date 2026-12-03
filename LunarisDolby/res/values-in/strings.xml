@@ -110,6 +110,15 @@
     <string name="locked">Terkunci</string>
     <string name="band_configuration">Konfigurasi band</string>
     <string name="choose_equalizer_precision">Pilih presisi equalizer: semakin banyak band, semakin detail kontrol</string>
+    <string name="band_tuner">Penyetel Band</string>
+    <string name="band_tuner_desc">Pindah antar band dan sesuaikan gain per 0,1 dB</string>
+    <string name="band_tuner_position">Band %1$d dari %2$d</string>
+    <string name="band_tuner_label">Band %1$d · %2$s</string>
+    <string name="band_tuner_previous">Band sebelumnya</string>
+    <string name="band_tuner_next">Band berikutnya</string>
+    <string name="band_tuner_decrement">−0,1 dB</string>
+    <string name="band_tuner_reset">0 dB</string>
+    <string name="band_tuner_increment">+0,1 dB</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Equalizer cerdas</string>
@@ -204,4 +213,30 @@
     <string name="dolby_autoeq_search">Cari</string>
     <string name="dolby_autoeq_active">Profil aktif</string>
     <string name="dolby_autoeq_selected">Profil terpilih</string>
+    <string name="dolby_autoeq_no_results">Profil headphone yang cocok tidak ditemukan</string>
+    <string name="dolby_autoeq_results_count">%1$d profil</string>
+
+    <!-- Expressive UI Additions -->
+    <string name="dolby_output_speaker">Speaker</string>
+    <string name="dolby_output_headphones">Headphone</string>
+    <string name="dolby_disabled_title">Dolby Atmos nonaktif</string>
+    <string name="dolby_disabled_advanced_summary">Aktifkan Dolby Atmos untuk menyesuaikan penyetelan audio, penyeimbang volume, dan audio spasial.</string>
+    <string name="dolby_enable_action">Aktifkan Dolby Atmos</string>
+    <string name="dolby_surround_virtualizer">Virtualisasi surround</string>
+    <string name="dolby_back">Kembali</string>
+    <string name="dolby_refresh">Muat ulang</string>
+    <string name="dolby_close">Tutup</string>
+    <string name="dolby_eq_view_curve">Kurva</string>
+    <string name="dolby_eq_view_sliders">Slider</string>
+    <string name="dolby_eq_readonly_title">Respons Frekuensi (Hanya baca)</string>
+    <string name="dolby_eq_drag_hint">Geser titik untuk membentuk gain (±15 dB)</string>
+    <string name="dolby_eq_readonly_hint">Ganti mode band atau pilih preset yang sesuai untuk mengedit</string>
+    <string name="dolby_eq_switch_to_mode">Beralih ke %1$s</string>
+    <string name="dolby_eq_bands_count">%1$d band</string>
+    <string name="app_profiles_filter_all">Semua (%1$d)</string>
+    <string name="app_profiles_filter_assigned">Ditetapkan (%1$d)</string>
+    <string name="app_profiles_subtitle">Sesuaikan profil audio secara otomatis untuk setiap aplikasi</string>
+    <string name="import_export_subtitle">Cadangkan, bagikan, atau pulihkan preset EQ kustom</string>
+    <string name="import_export_empty_title">Belum ada preset kustom</string>
+    <string name="import_export_empty_desc">Simpan kurva EQ di Equalizer atau impor berkas preset untuk mengelolanya di sini.</string>
 </resources>
