@@ -36,6 +36,7 @@ class AppProfileMonitorService : Service() {
     private var pendingSwitchRunnable: Runnable? = null
     private var hasOriginalProfile = false
     private var lastProfileChangeTime: Long = 0
+    private var lastEventCheckTime: Long = 0
 
     private val checkForegroundAppRunnable = object : Runnable {
         override fun run() {
@@ -49,7 +50,7 @@ class AppProfileMonitorService : Service() {
     override fun onCreate() {
         super.onCreate()
         appProfileManager = AppProfileManager(this)
-        dolbyRepository = DolbyRepository(this)
+        dolbyRepository = DolbyRepository.getInstance(this)
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
     }
 
@@ -92,6 +93,7 @@ class AppProfileMonitorService : Service() {
     private fun startMonitoring() {
         if (!isMonitoring) {
             isMonitoring = true
+            lastEventCheckTime = System.currentTimeMillis() - CHECK_INTERVAL
             DolbyConstants.dlog(TAG, "Started monitoring foreground app (original profile: $originalProfile)")
             handler.post(checkForegroundAppRunnable)
         }
@@ -228,15 +230,21 @@ class AppProfileMonitorService : Service() {
     private fun getForegroundPackage(): String? {
         val usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
         val currentTime = System.currentTimeMillis()
-        
-        val usageEvents = usageStatsManager.queryEvents(currentTime - 1000, currentTime)
+        val queryStart = if (lastEventCheckTime > 0L) {
+            maxOf(lastEventCheckTime - EVENT_OVERLAP_MS, currentTime - MAX_EVENT_WINDOW_MS)
+        } else {
+            currentTime - CHECK_INTERVAL - EVENT_OVERLAP_MS
+        }
+        lastEventCheckTime = currentTime
+
+        val usageEvents = usageStatsManager.queryEvents(queryStart, currentTime)
         val event = UsageEvents.Event()
         
         var lastPackage: String? = null
         
         while (usageEvents.hasNextEvent()) {
             usageEvents.getNextEvent(event)
-            if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) {
+            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
                 lastPackage = event.packageName
             }
         }
@@ -278,6 +286,8 @@ class AppProfileMonitorService : Service() {
     companion object {
         private const val TAG = "AppProfileMonitor"
         private const val CHECK_INTERVAL = 2000L
+        private const val EVENT_OVERLAP_MS = 500L
+        private const val MAX_EVENT_WINDOW_MS = 10000L
         private const val SWITCH_DELAY = 300L
 
         private const val PREF_MONITORING_ENABLED = "app_profile_monitoring_enabled"
